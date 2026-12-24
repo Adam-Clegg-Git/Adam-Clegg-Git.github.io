@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- title -->
+<title>Adam Clegg · Performance-focused Software Engineer</title>
+<meta property="og:title" content="Adam Clegg · Performance-focused Software Engineer">
+<!-- /title -->
+  <meta name="description" content="Adam Clegg, performance-focused software engineer working in C++ and Python. A résumé written live by a small neural network in your browser.">
+  <link rel="canonical" href="https://adam-clegg-git.github.io/">
+  <meta name="theme-color" content="#121417">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Performance-focused software engineer, C++ and Python. This résumé is written live by a small neural network in your browser. Change the seed or damage the neurons and it writes something else.">
+  <meta property="og:url" content="https://adam-clegg-git.github.io/">
+  <meta property="og:image" content="https://adam-clegg-git.github.io/assets/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Adam Clegg, Performance-focused Software Engineer, C++ and Python">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-width='7'%3E%3Cpath stroke='%231f6fd0' d='M16 5a11 11 0 0 1 11 11'/%3E%3Cpath stroke='%2312876f' d='M27 16a11 11 0 0 1-11 11'/%3E%3Cpath stroke='%23c96a00' d='M16 27A11 11 0 0 1 5 16'/%3E%3Cpath stroke='%237a3fb0' d='M5 16A11 11 0 0 1 16 5'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/schibstedgrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="modulepreload" href="src/main.js">
+  <link rel="modulepreload" href="src/disc.js">
+  <link rel="modulepreload" href="src/site.js">
+  <link rel="modulepreload" href="src/contact.js">
+  <link rel="modulepreload" href="src/figures.js">
+  <!-- load -->
+<link id="load-model" rel="preload" href="model/model.json?v=1798017928" as="fetch" crossorigin>
+<link id="load-weights" rel="preload" href="model/weights-final.bin?v=1798017928" as="fetch" crossorigin>
+<!-- /load -->
+  <script>document.documentElement.classList.add('js');</script>
+  <!-- identity -->
+<script type="application/json" id="identity">{"name": "Adam Clegg", "github": "github.com/Adam-Clegg-Git", "linkedin": "linkedin.com/in/adam-clegg-git", "place": "Open to remote or relocation"}</script>
+<!-- /identity -->
+</head>
+<body>
+  <aside class="lab" aria-label="The neural network">
+    <p class="intro">A neural network in your browser is writing this résumé, word by word.</p>
+
+    <div class="disc">
+      <canvas class="disc-cells" aria-hidden="true"></canvas>
+      <canvas class="disc-lines" aria-hidden="true"></canvas>
+      <div class="pupil" aria-hidden="true"><b></b><small></small></div>
+    </div>
+    <div class="odds" aria-hidden="true"></div>
+    <p class="readout"></p>
+    <div class="regions" role="group" aria-label="Silence a whole region"></div>
+
+    <form class="console" onsubmit="return false">
+      <div class="sheet" id="sheet">
+        <div class="tabs">
+          <div role="tablist" aria-label="Network settings">
+          <button type="button" role="tab" id="tab-sampling" aria-controls="panel-sampling" aria-selected="true">Sampling</button>
+          <button type="button" role="tab" id="tab-weights" aria-controls="panel-weights" aria-selected="false" tabindex=-1>Weights</button>
+          <button type="button" role="tab" id="tab-layers" aria-controls="panel-layers" aria-selected="false" tabindex=-1>Layers</button>
+          <button type="button" role="tab" id="tab-brush" aria-controls="panel-brush" aria-selected="false" tabindex=-1>Brush</button>
+          <button type="button" role="tab" id="tab-view" aria-controls="panel-view" aria-selected="false" tabindex=-1>View</button>
+          </div>
+          <select id="preset" aria-label="Presets">
+            <option value="">Presets</option>
+            <option value="real">The real résumé</option>
+            <option value="life">Another life</option>
+            <option value="fever">Fever</option>
+            <option value="amnesia">Amnesia</option>
+            <option value="young">Half trained</option>
+            <option value="shaky">Shaky hands</option>
+            <option value="drowsy">Drowsy</option>
+            <option value="haunted">Haunted</option>
+          </select>
+        </div>
+        <div class="knobs" role="tabpanel" id="panel-sampling" aria-labelledby="tab-sampling">
+          <div class="knob"><label for="seed">Seed</label><div class="seed"><input id="seed" type="number" min="0" max="999999" step="1" inputmode="numeric"><button type="button" class="button" id="shuffle">Random</button></div></div>
+          <div class="knob"><label for="temp">Temperature <output></output></label><input id="temp" type="range" min="0" max="2.5" step="0.05"></div>
+          <div class="knob"><label for="choices">Word choice <output></output></label><input id="choices" type="range" min="0" max="7" step="1"></div>
+          <div class="knob"><label for="repeat">Avoid repeats <output></output></label><input id="repeat" type="range" min="0" max="6" step="0.5"></div>
+        </div>
+        <div class="knobs" role="tabpanel" id="panel-weights" aria-labelledby="tab-weights" hidden>
+          <div class="knob"><label for="age">Training <output></output></label><input id="age" type="range" min="0" max="100" step="1"></div>
+          <div class="knob"><label for="noise">Noise <output></output></label><input id="noise" type="range" min="0" max="15" step="0.5"></div>
+          <div class="knob"><label for="firing">Firing cells <output></output></label><input id="firing" type="range" min="5" max="80" step="1"></div>
+          <div class="knob"><label for="memory">Memory <output></output></label><input id="memory" type="range" min="0" max="6" step="1"></div>
+        </div>
+        <div class="knobs" role="tabpanel" id="panel-layers" aria-labelledby="tab-layers" hidden>
+          <div class="knob"><label for="l1">Layer 1 <output></output></label><input id="l1" type="range" min="0" max="200" step="5"></div>
+          <div class="knob"><label for="l2">Layer 2 <output></output></label><input id="l2" type="range" min="0" max="200" step="5"></div>
+          <div class="knob"><label for="l3">Layer 3 <output></output></label><input id="l3" type="range" min="0" max="200" step="5"></div>
+          <div class="knob"><label for="l4">Layer 4 <output></output></label><input id="l4" type="range" min="0" max="200" step="5"></div>
+          <div class="knob"><label for="attention">Attention <output></output></label><input id="attention" type="range" min="0" max="200" step="5"></div>
+        </div>
+        <div class="knobs" role="tabpanel" id="panel-brush" aria-labelledby="tab-brush" hidden>
+          <fieldset class="knob wide"><legend>Paint on the cells</legend><div class="choices">
+              <label><input type="radio" name="tool" value="silence" checked><span>Silence</span></label>
+              <label><input type="radio" name="tool" value="excite"><span>Excite</span></label>
+              <label><input type="radio" name="tool" value="heal"><span>Heal</span></label>
+            </div></fieldset>
+          <div class="knob"><label for="size">Brush size <output></output></label><input id="size" type="range" min="4" max="40" step="1"></div>
+          <div class="knob"><span class="caption">Edits</span><div class="pair"><button type="button" class="button" id="undo" disabled>Undo</button><button type="button" class="button" id="heal-all" disabled>Heal all</button></div></div>
+        </div>
+        <div class="knobs" role="tabpanel" id="panel-view" aria-labelledby="tab-view" hidden>
+          <div class="knob"><label for="shape">Shape</label><select id="shape"><option value="disc">Disc</option><option value="layers">Stacked</option></select></div>
+          <div class="knob"><label for="color">Colour cells by</label><select id="color"><option value="section">Résumé section</option><option value="layer">Layer</option><option value="use">Use so far</option></select></div>
+          <div class="knob"><label for="lines">Lines</label><select id="lines"><option value="both">All</option><option value="signal">Signals</option><option value="memory">Look-backs</option><option value="none">None</option></select></div>
+          <div class="knob"><label for="light">Background</label><select id="light"><option value="dark">Dark</option><option value="page">Like the page</option></select></div>
+        </div>
+      </div>
+      <div class="deck">
+        <button type="submit" class="button solid" id="generate">Generate</button>
+        <button type="button" class="button" id="pause">Pause</button>
+        <button type="button" class="button" id="step">Step</button>
+        <div class="knob" id="pace-knob"><label for="pace">Pace <output></output></label><input id="pace" type="range" min="0" max="100" step="1"></div>
+        <button type="button" class="button" id="tune" aria-expanded="false" aria-controls="sheet">Settings</button>
+      </div>
+    </form>
+  </aside>
+
+  <main class="page">
+    <div class="bar">
+      <div class="status">
+        <p class="truth" role="status"></p>
+        <button type="button" class="link" id="show-real" hidden>Show the real one</button>
+      </div>
+      <button type="button" class="button quiet" id="toggle-lab" aria-pressed="false">Hide network</button>
+      <button type="button" class="button" id="pdf">Download PDF</button>
+      <button type="button" class="button solid" data-mail>Get in touch</button>
+    </div>
+    <article id="site" class="site" data-face="grotesk" data-plan="dossier"></article>
+    <!-- The real résumé as plain HTML, for search engines, printing and browsers
+         without JavaScript. Generated by train/bake.py: don't edit it here. -->
+    <article id="real" class="site" data-face="grotesk" data-plan="dossier">
+<!-- resume -->
+<header><img class="portrait" src="assets/me/portrait.webp" width="336" height="336" alt="Adam Clegg"><h1>Adam Clegg</h1>
+<p>Performance-focused Software Engineer · C++ / Python</p>
+<address><button type="button" class="mail" data-mail>Show email</button><a href="https://github.com/Adam-Clegg-Git" target="_blank" rel="noopener">github.com/Adam-Clegg-Git</a><a href="https://linkedin.com/in/adam-clegg-git" target="_blank" rel="noopener">linkedin.com/in/adam-clegg-git</a><span>Open to remote or relocation</span></address>
+</header>
+<section data-part="profile"><h2>Profile</h2>
+<p>I build games and fast C++ software on my own. I design the systems, direct AI coding agents through much of the code, and spend the rest of the time trying to prove it wrong, with tests, profilers and data it has never seen.</p>
+</section>
+<section data-part="experience"><h2>Experience</h2>
+<details open>
+<summary><h3>RSI harness: a model that speeds up its own training</h3>
+<time>2026 – Present</time>
+<h4>Self-improvement research for coding models · Python, PyTorch, C++, CUDA</h4>
+</summary>
+<ul>
+<li><b>14% faster learning, from its own code.</b> A small language model wrote 7 CUDA kernels that its own training then ran on.</li>
+<li><b>3.04 milliseconds became 0.62.</b> That’s the best of them, one step of the backward pass.</li>
+<li><b>No kernel is taken on trust.</b> Each has to match PyTorch’s results, then be at least 3% faster, twice.</li>
+<li><b>From 86 right answers to 495,</b> out of 2,048 tries at CUDA and machine learning tasks it had never seen.</li>
+<li><b>Learns in under 3 GB of VRAM</b> on a GTX 1650, with GRPO and LoRA. A compiler and tests judge every answer.</li>
+<li><b>Three generations, then it stalled.</b> Getting past that is what I’m working on now.</li>
+</ul></details>
+<details open>
+<summary><h3>GROVE: planets that load in a blink</h3>
+<time>Jun 2026 – Present</time>
+<h4>A 2D survival game, made solo · C++, raylib · Windows, macOS, Linux, web</h4>
+</summary>
+<figure><img src="assets/grove/play.webp" width="1004" height="336" alt="GROVE in play: an archer in a pine forest, having just shot a stag.">
+<figcaption>Hunting on Earth, the first of GROVE’s planets.</figcaption></figure><ul>
+<li><b>60 milliseconds to load a planet.</b> That’s 6.9 million tiles read off the disk. Generating a brand new planet takes a quarter of a second.</li>
+<li><b>No chunks. No loading seams.</b> Each tile packs into 5 bytes, so a whole planet stays in memory and nothing streams in as you walk.</li>
+<li><b>35 MB of world in a 370 KB save.</b> Two layers of lossless compression shrink it 93 times, on a background thread while you keep playing.</li>
+<li><b>3,873 sprites, one texture.</b> They’re baked into a single atlas before the game ships, so the terrain on screen takes one draw call.</li>
+<li><b>Killed a 50× slowdown.</b> Textures crawled in on Windows. The cause was 1,644 GPU calls whose results nothing used, so I deleted them.</li>
+<li><b>16 players, 16 different planets.</b> One server runs every occupied world at once and sends each player only their own.</li>
+<li><b>1.5 ms of CPU a frame.</b> That’s under a tenth of the budget at 60 FPS, watched by a profiler built into the game.</li>
+</ul></details>
+<details open>
+<summary><h3>SpeedTag: 1,800× faster, no GPU</h3>
+<time>2026</time>
+<h4>A document classifier for a client · C++23, Python</h4>
+</summary>
+<figure><div class="speed" role="img" aria-label="Time to label one document. SpeedTag on one CPU thread: 1.3 milliseconds. The GPU model it replaces: 2,347 milliseconds.">
+<div class="lane ours"><span>SpeedTag <small>CPU, one thread</small></span><div class="track"><i style="left:2.9%"></i><b style="left:calc(2.9% + 12px)">1.3 ms</b></div></div>
+<div class="lane"><span>What it replaces <small>GPU</small></span><div class="track"><i style="left:84.3%"></i><b style="right:calc(15.7% + 12px)">2,347 ms</b></div></div>
+<div class="lane axis"><span></span><div class="track"><small style="left:0%">1 ms</small><small style="left:25%">10 ms</small><small style="left:50%">100 ms</small><small style="left:75%">1 s</small></div></div></div>
+<figcaption>Time to label one document. Each gridline is ten times the last.</figcaption></figure><ul>
+<li><b>2.3 seconds became 1.3 milliseconds.</b> One CPU thread replaced a neural network on a GPU, and answers three questions where that answered one.</li>
+<li><b>4,240 documents a second</b> on a 12-thread CPU, from raw file to finished answer.</li>
+<li><b>It knows when it’s right.</b> Two thirds of documents can be sorted by type with no human check, at 99% accuracy.</li>
+<li><b>Over 90% accurate on 115,649 documents</b> it had never seen, ahead of every scikit-learn model I tried.</li>
+<li><b>Caught my own test cheating.</b> 138 documents had identical twins that could land on both sides of the split. I fixed it, though it lowered the score.</li>
+<li><b>Reads 30 years of file formats.</b> Parsers built from scratch for PDF, Office and 1990s binaries, with no memory errors in 22,980 files.</li>
+</ul></details>
+</section>
+<section data-part="projects"><h2>Projects</h2>
+<details open>
+<summary><h3>Self-Writing Résumé: watch it think</h3>
+<time>2026</time>
+<h4>The neural network behind this site · PyTorch, JavaScript, WebGL</h4>
+</summary>
+<figure><table class="lesion"><caption class="unseen">Share of words the network gets wrong, by section, with one section’s neurons silenced</caption>
+<thead><tr><td></td><th scope="col" style="--hue:var(--r0)"><span>Style</span></th><th scope="col" style="--hue:var(--r1)"><span>Contact</span></th><th scope="col" style="--hue:var(--r2)"><span>Profile</span></th><th scope="col" style="--hue:var(--r3)"><span>Experience</span></th><th scope="col" style="--hue:var(--r4)"><span>Projects</span></th><th scope="col" style="--hue:var(--r5)"><span>Skills</span></th></tr></thead>
+<tbody><tr style="--hue:var(--r0)"><th scope="row"><span>Style</span></th><td style="--v:0.94">42%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td></tr>
+<tr style="--hue:var(--r1)"><th scope="row"><span>Contact</span></th><td style="--v:0.00" class="fine">0%</td><td style="--v:0.44">20%</td><td style="--v:0.03">1%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td></tr>
+<tr style="--hue:var(--r2)"><th scope="row"><span>Profile</span></th><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.34">15%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td></tr>
+<tr style="--hue:var(--r3)"><th scope="row"><span>Experience</span></th><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:1.00">55%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td></tr>
+<tr style="--hue:var(--r4)"><th scope="row"><span>Projects</span></th><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.66">30%</td><td style="--v:0.00" class="fine">0%</td></tr>
+<tr style="--hue:var(--r5)"><th scope="row"><span>Skills</span></th><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.72">33%</td></tr></tbody></table>
+<figcaption>Each row silences one section’s neurons. Across is the share of each section’s words it then gets wrong, guessing one word at a time.</figcaption></figure><ul>
+<li><b>No template. A brain.</b> A transformer I trained from scratch writes this résumé word by word in your browser, and shows its neurons firing.</li>
+<li><b>Brain surgery included.</b> Each section grew its own patch of neurons. Silence one and watch that part of the page fall apart.</li>
+<li><b>508 bytes do the thinking.</b> Its inner loop is hand-written WebAssembly, which made it three times faster.</li>
+<li><b>Five minutes to train</b> on a laptop, down from thirteen.</li>
+</ul></details>
+<details open>
+<summary><h3>EngiHarness: the AI that reads blueprints</h3>
+<time>2026</time>
+<h4>An AI agent for engineering work · Python, TypeScript</h4>
+</summary>
+<ul>
+<li><b>Drawings in, finished report out.</b> It reads the specifications, works the problem and writes it up.</li>
+<li><b>Built for a Google competition</b> on Kaggle that closes in January 2027.</li>
+</ul></details>
+</section>
+<section data-part="skills"><h2>Skills</h2>
+<dl><dt>Languages</dt><dd>C++, Python, JavaScript, TypeScript, GLSL</dd><dt>Games</dt><dd>Rendering, netcode, procedural worlds, gameplay, pixel art</dd><dt>Systems</dt><dd>Profiling, threading, binary file formats, WebAssembly</dd><dt>Machine learning</dt><dd>PyTorch, CUDA, reinforcement learning, evaluation</dd></dl></section>
+<section data-part="education"><h2>Education</h2>
+<article>
+<h3>AI-Powered Software Engineer</h3>
+<time>Completed</time>
+<h4>Udacity Nanodegree · Python, test-driven development, design patterns, microservices</h4>
+</article>
+</section>
+
+<!-- /resume -->
+    </article>
+  </main>
+
+  <dialog id="mail" aria-labelledby="mail-title">
+    <form>
+      <h2 id="mail-title">Get in touch</h2>
+      <div class="ask">
+        <div class="check"></div>
+        <label for="letters">Type the letters below to see my email address.</label>
+        <div class="letters"></div>
+        <div class="row">
+          <input id="letters" type="text" maxlength="5" required autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button type="submit" class="button solid">Show email</button>
+        </div>
+        <button type="button" class="link" id="another">Different letters</button>
+      </div>
+      <div class="told">
+        <a class="address" href="#"></a>
+        <button type="button" class="button" id="copy">Copy</button>
+      </div>
+      <p class="mail-note" role="status"></p>
+      <button type="button" class="button quiet close">Close</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="src/contact.js"></script>
+  <!-- If the network can't load, show the plain résumé instead. -->
+  <script type="module" src="src/main.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
