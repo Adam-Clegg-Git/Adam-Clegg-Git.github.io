@@ -7,11 +7,11 @@
 <title>Adam Clegg · Performance-focused Software Engineer</title>
 <meta property="og:title" content="Adam Clegg · Performance-focused Software Engineer">
 <!-- /title -->
-  <meta name="description" content="Adam Clegg, performance-focused software engineer working in C++ and Python. A résumé written live by a small neural network in your browser.">
+  <meta name="description" content="Adam Clegg, performance-focused software engineer: C++, Python and machine learning that runs fast on ordinary hardware. A résumé written live by a small neural network in your browser.">
   <link rel="canonical" href="https://adam-clegg-git.github.io/">
   <meta name="theme-color" content="#121417">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="Performance-focused software engineer, C++ and Python. This résumé is written live by a small neural network in your browser. Change the seed or damage the neurons and it writes something else.">
+  <meta property="og:description" content="C++, Python and machine learning that runs fast on ordinary hardware. This résumé is written live by a small neural network in your browser. Change the seed or damage the neurons and it writes something else.">
   <meta property="og:url" content="https://adam-clegg-git.github.io/">
   <meta property="og:image" content="https://adam-clegg-git.github.io/assets/card.jpg">
   <meta property="og:image:width" content="1200">
@@ -27,12 +27,12 @@
   <link rel="modulepreload" href="src/contact.js">
   <link rel="modulepreload" href="src/figures.js">
   <!-- load -->
-<link id="load-model" rel="preload" href="model/model.json?v=1798017928" as="fetch" crossorigin>
-<link id="load-weights" rel="preload" href="model/weights-final.bin?v=1798017928" as="fetch" crossorigin>
+<link id="load-model" rel="preload" href="model/model.json?v=1798156739" as="fetch" crossorigin>
+<link id="load-weights" rel="preload" href="model/weights-final.bin?v=1798156739" as="fetch" crossorigin>
 <!-- /load -->
   <script>document.documentElement.classList.add('js');</script>
   <!-- identity -->
-<script type="application/json" id="identity">{"name": "Adam Clegg", "github": "github.com/Adam-Clegg-Git", "linkedin": "linkedin.com/in/adam-clegg-git", "place": "Open to remote or relocation"}</script>
+<script type="application/json" id="identity">{"name": "Adam Clegg", "github": "github.com/Adam-Clegg-Git", "linkedin": "linkedin.com/in/adam-douglas-clegg", "place": "Open to remote or relocation"}</script>
 <!-- /identity -->
 </head>
 <body>
@@ -131,17 +131,18 @@
     <article id="real" class="site" data-face="grotesk" data-plan="dossier">
 <!-- resume -->
 <header><img class="portrait" src="assets/me/portrait.webp" width="336" height="336" alt="Adam Clegg"><h1>Adam Clegg</h1>
-<p>Performance-focused Software Engineer · C++ / Python</p>
-<address><button type="button" class="mail" data-mail>Show email</button><a href="https://github.com/Adam-Clegg-Git" target="_blank" rel="noopener">github.com/Adam-Clegg-Git</a><a href="https://linkedin.com/in/adam-clegg-git" target="_blank" rel="noopener">linkedin.com/in/adam-clegg-git</a><span>Open to remote or relocation</span></address>
+<p>Performance-focused Software Engineer · Fast machine learning on ordinary hardware</p>
+<address><button type="button" class="mail" data-mail>Show email</button><a href="https://github.com/Adam-Clegg-Git" target="_blank" rel="noopener">github.com/Adam-Clegg-Git</a><a href="https://linkedin.com/in/adam-douglas-clegg" target="_blank" rel="noopener">linkedin.com/in/adam-douglas-clegg</a><span>Open to remote or relocation</span></address>
 </header>
 <section data-part="profile"><h2>Profile</h2>
-<p>I build games and fast C++ software on my own. I design the systems, direct AI coding agents through much of the code, and spend the rest of the time trying to prove it wrong, with tests, profilers and data it has never seen.</p>
+<p>Performance optimization is the part of engineering I enjoy most: finding out why something is slow, then making it many times faster. I work mainly in C++ and Python, direct AI coding agents through much of the code, then check it with tests, profilers and data it has never seen.</p>
+<p>I’m looking for machine learning engineering roles where speed matters: inference, training tools and ML infrastructure.</p>
 </section>
 <section data-part="experience"><h2>Experience</h2>
 <details open>
 <summary><h3>RSI harness: a model that speeds up its own training</h3>
 <time>2026 – Present</time>
-<h4>Self-improvement research for coding models · Python, PyTorch, C++, CUDA</h4>
+<h4>Self-improvement research · Python, PyTorch, C++, CUDA</h4>
 </summary>
 <ul>
 <li><b>14% faster learning, from its own code.</b> A small language model wrote 7 CUDA kernels that its own training then ran on.</li>
@@ -154,15 +155,16 @@
 <details open>
 <summary><h3>GROVE: planets that load in a blink</h3>
 <time>Jun 2026 – Present</time>
-<h4>A 2D survival game, made solo · C++, raylib · Windows, macOS, Linux, web</h4>
+<h4>A 2D game, made solo · C++, raylib · Windows, macOS, Linux, web</h4>
 </summary>
 <figure><img src="assets/grove/play.webp" width="1004" height="336" alt="GROVE in play: an archer in a pine forest, having just shot a stag.">
-<figcaption>Hunting on Earth, the first of GROVE’s planets.</figcaption></figure><ul>
-<li><b>60 milliseconds to load a planet.</b> That’s 6.9 million tiles read off the disk. Generating a brand new planet takes a quarter of a second.</li>
-<li><b>No chunks. No loading seams.</b> Each tile packs into 5 bytes, so a whole planet stays in memory and nothing streams in as you walk.</li>
-<li><b>35 MB of world in a 370 KB save.</b> Two layers of lossless compression shrink it 93 times, on a background thread while you keep playing.</li>
-<li><b>3,873 sprites, one texture.</b> They’re baked into a single atlas before the game ships, so the terrain on screen takes one draw call.</li>
-<li><b>Killed a 50× slowdown.</b> Textures crawled in on Windows. The cause was 1,644 GPU calls whose results nothing used, so I deleted them.</li>
+<figcaption>Hunting on Earth, the first of GROVE’s planets.</figcaption>
+<a class="button play" href="https://sarkite.itch.io/grove-demo" target="_blank" rel="noopener">Play the demo in your browser</a></figure><ul>
+<li><b>60 milliseconds to load a planet.</b> That’s 6.9 million tiles read off the disk. Generating a new one takes a quarter of a second.</li>
+<li><b>No chunks. No loading seams.</b> Each tile packs into 5 bytes, so a whole planet stays in memory and nothing streams in.</li>
+<li><b>35 MB of world in a 370 KB save.</b> Two layers of lossless compression shrink it 93 times, in the background as you play.</li>
+<li><b>3,873 sprites, one texture.</b> They’re baked into a single atlas before the game ships, so the terrain takes one draw call.</li>
+<li><b>Killed a 50× slowdown.</b> Textures crawled in on Windows. The cause: 1,644 GPU calls whose results nothing used. I cut them.</li>
 <li><b>16 players, 16 different planets.</b> One server runs every occupied world at once and sends each player only their own.</li>
 <li><b>1.5 ms of CPU a frame.</b> That’s under a tenth of the budget at 60 FPS, watched by a profiler built into the game.</li>
 </ul></details>
@@ -181,7 +183,7 @@
 <li><b>It knows when it’s right.</b> Two thirds of documents can be sorted by type with no human check, at 99% accuracy.</li>
 <li><b>Over 90% accurate on 115,649 documents</b> it had never seen, ahead of every scikit-learn model I tried.</li>
 <li><b>Caught my own test cheating.</b> 138 documents had identical twins that could land on both sides of the split. I fixed it, though it lowered the score.</li>
-<li><b>Reads 30 years of file formats.</b> Parsers built from scratch for PDF, Office and 1990s binaries, with no memory errors in 22,980 files.</li>
+<li><b>Reads 30 years of file formats.</b> My own parsers for PDF, Office and 1990s binaries, with no memory errors in 22,980 files.</li>
 </ul></details>
 </section>
 <section data-part="projects"><h2>Projects</h2>
@@ -192,12 +194,12 @@
 </summary>
 <figure><table class="lesion"><caption class="unseen">Share of words the network gets wrong, by section, with one section’s neurons silenced</caption>
 <thead><tr><td></td><th scope="col" style="--hue:var(--r0)"><span>Style</span></th><th scope="col" style="--hue:var(--r1)"><span>Contact</span></th><th scope="col" style="--hue:var(--r2)"><span>Profile</span></th><th scope="col" style="--hue:var(--r3)"><span>Experience</span></th><th scope="col" style="--hue:var(--r4)"><span>Projects</span></th><th scope="col" style="--hue:var(--r5)"><span>Skills</span></th></tr></thead>
-<tbody><tr style="--hue:var(--r0)"><th scope="row"><span>Style</span></th><td style="--v:0.94">42%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td></tr>
-<tr style="--hue:var(--r1)"><th scope="row"><span>Contact</span></th><td style="--v:0.00" class="fine">0%</td><td style="--v:0.44">20%</td><td style="--v:0.03">1%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td></tr>
-<tr style="--hue:var(--r2)"><th scope="row"><span>Profile</span></th><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.34">15%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td></tr>
-<tr style="--hue:var(--r3)"><th scope="row"><span>Experience</span></th><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:1.00">55%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td></tr>
-<tr style="--hue:var(--r4)"><th scope="row"><span>Projects</span></th><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.66">30%</td><td style="--v:0.00" class="fine">0%</td></tr>
-<tr style="--hue:var(--r5)"><th scope="row"><span>Skills</span></th><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.72">33%</td></tr></tbody></table>
+<tbody><tr style="--hue:var(--r0)"><th scope="row"><span>Style</span></th><td style="--v:0.76">34%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td></tr>
+<tr style="--hue:var(--r1)"><th scope="row"><span>Contact</span></th><td style="--v:0.00" class="fine">0%</td><td style="--v:0.30">13%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td></tr>
+<tr style="--hue:var(--r2)"><th scope="row"><span>Profile</span></th><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.75">34%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td></tr>
+<tr style="--hue:var(--r3)"><th scope="row"><span>Experience</span></th><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:1.00">58%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td></tr>
+<tr style="--hue:var(--r4)"><th scope="row"><span>Projects</span></th><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.81">37%</td><td style="--v:0.00" class="fine">0%</td></tr>
+<tr style="--hue:var(--r5)"><th scope="row"><span>Skills</span></th><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:0.00" class="fine">0%</td><td style="--v:1.00">48%</td></tr></tbody></table>
 <figcaption>Each row silences one section’s neurons. Across is the share of each section’s words it then gets wrong, guessing one word at a time.</figcaption></figure><ul>
 <li><b>No template. A brain.</b> A transformer I trained from scratch writes this résumé word by word in your browser, and shows its neurons firing.</li>
 <li><b>Brain surgery included.</b> Each section grew its own patch of neurons. Silence one and watch that part of the page fall apart.</li>
@@ -215,14 +217,19 @@
 </ul></details>
 </section>
 <section data-part="skills"><h2>Skills</h2>
-<dl><dt>Languages</dt><dd>C++, Python, JavaScript, TypeScript, GLSL</dd><dt>Games</dt><dd>Rendering, netcode, procedural worlds, gameplay, pixel art</dd><dt>Systems</dt><dd>Profiling, threading, binary file formats, WebAssembly</dd><dt>Machine learning</dt><dd>PyTorch, CUDA, reinforcement learning, evaluation</dd></dl></section>
+<dl><dt>Machine learning</dt><dd>PyTorch, CUDA, reinforcement learning, natural language processing, evaluation</dd><dt>Performance</dt><dd>Profiling, multithreading, GPU kernels, WebAssembly</dd><dt>Languages</dt><dd>C++, Python, JavaScript, TypeScript, SQL, GLSL</dd><dt>Graphics and games</dt><dd>Rendering, procedural worlds, gameplay</dd><dt>Systems and web</dt><dd>Networking, binary file formats, full-stack development</dd></dl></section>
 <section data-part="education"><h2>Education</h2>
+<article>
+<h3>Generative AI</h3>
+<time>Completed</time>
+<h4>Udacity Nanodegree · Fine-tuning with GRPO, retrieval-augmented generation, multimodal apps</h4>
+</article>
 <article>
 <h3>AI-Powered Software Engineer</h3>
 <time>Completed</time>
 <h4>Udacity Nanodegree · Python, test-driven development, design patterns, microservices</h4>
 </article>
-</section>
+<figure><figcaption>Verify the certificates: <a href="https://www.udacity.com/certificate/e/cd97304f-7549-4512-bd80-a453eabb3364" target="_blank" rel="noopener">Generative AI</a>, <a href="https://www.udacity.com/certificate/e/0e4a908a-e0a9-11f1-9893-1711bf7d27b1" target="_blank" rel="noopener">AI-Powered Software Engineer</a></figcaption></figure></section>
 
 <!-- /resume -->
     </article>

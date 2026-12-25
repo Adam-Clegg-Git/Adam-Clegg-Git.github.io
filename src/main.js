@@ -18,7 +18,7 @@ const CHOICES = [1, 2, 3, 5, 10, 25, 100, 0];      // 0 means no limit
 const MEMORY = [16, 32, 64, 128, 256, 512, 0];
 const percent = (v) => `${v}%`;
 const KNOBS = {
-  seed: { def: 45, max: 999999 },
+  seed: { def: 66, max: 999999 },
   temp: { def: 0.7, max: 2.5, show: (v) => v ? v.toFixed(2) : 'none' },
   choices: { def: 7, max: 7, show: (v) => CHOICES[v] ? `top ${CHOICES[v]}` : 'any' },
   repeat: { def: 0, max: 6, show: (v) => v ? v.toFixed(1) : 'off' },
@@ -32,7 +32,7 @@ const KNOBS = {
 };
 const DEFAULTS = Object.fromEntries(Object.entries(KNOBS).map(([k, v]) => [k, v.def]));
 // Seeds known to write a life other than the real one (from train/check.mjs).
-const LIVES = [5, 6, 7, 8, 11, 13, 14, 16, 20, 22, 28, 29, 30, 32, 33, 34, 36, 38, 41, 42, 43, 44, 46, 48, 49, 52, 53, 60];
+const LIVES = [1, 2, 3, 4, 5, 6, 7, 9, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 29, 30, 34, 35, 36, 37, 38, 39, 41, 42, 43, 44, 45, 46, 47, 50, 51, 52, 53, 54, 55, 56, 57, 58, 60];
 const PRESETS = {
   real: () => ({}),
   life: () => ({ seed: LIVES[Math.floor(Math.random() * LIVES.length)] }),

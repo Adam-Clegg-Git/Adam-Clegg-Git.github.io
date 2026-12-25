@@ -158,6 +158,8 @@ html:not(.js) .page { max-width: 840px; margin: 0 auto; }
 .site h3 { font: 680 1.12em/1.35 var(--head); text-wrap: balance; }
 .site time { font-size: 0.88em; line-height: 1.7; color: var(--soft); font-variant-numeric: tabular-nums; }
 .site h4 { font: 400 0.94em/1.5 var(--body); color: var(--soft); }
+.site a.play { display: inline-flex; align-items: center; margin: 12px 0 8px; text-decoration: none; }
+.site [data-part=profile] p + p { margin-top: 0.7em; }
 .site header { display: flow-root; }
 .site .portrait { float: right; width: clamp(84px, 17cqi, 120px); margin: 2px 0 10px 20px; border-radius: 50%; }
 .site figure { margin: 18px 0 6px; }
@@ -388,6 +390,7 @@ dialog .close { margin-left: -14px; }
   .site address { margin-top: 3px; }
   .site address a { text-decoration: none; }
   .site figure, .site .portrait { display: none; }
+  .site [data-part=profile] p + p { margin-top: 1px; }
   .site li, .site li b, .site dd { color: #111; }
   [data-plan=dossier] section { padding: 6px 0 7px; }
   [data-plan=dossier] h2 { margin-bottom: 4px; font-size: 10.5pt; font-weight: 700; color: var(--stain); }

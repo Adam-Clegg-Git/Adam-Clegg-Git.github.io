@@ -5,7 +5,8 @@ const NAMES = { style: 'Style', identity: 'Contact', profile: 'Profile', experie
 
 function grove() {
   return `<img src="assets/grove/play.webp" width="1004" height="336" alt="GROVE in play: an archer in a pine forest, having just shot a stag.">
-<figcaption>Hunting on Earth, the first of GROVE’s planets.</figcaption>`;
+<figcaption>Hunting on Earth, the first of GROVE’s planets.</figcaption>
+<a class="button play" href="https://sarkite.itch.io/grove-demo" target="_blank" rel="noopener">Play the demo in your browser</a>`;
 }
 
 // How long each takes on one document, on a scale where every step is ten times the last.
@@ -27,5 +28,12 @@ function lesion(m) {
 <figcaption>Each row silences one section’s neurons. Across is the share of each section’s words it then gets wrong, guessing one word at a time.</figcaption>`;
 }
 
-const FIGURES = { grove, speed, lesion };
+// Udacity's own pages, where anyone can check the certificates.
+function certs() {
+  const at = 'https://www.udacity.com/certificate/e/';
+  return `<figcaption>Verify the certificates: ${[['Generative AI', 'cd97304f-7549-4512-bd80-a453eabb3364'], ['AI-Powered Software Engineer', '0e4a908a-e0a9-11f1-9893-1711bf7d27b1']]
+    .map(([name, id]) => `<a href="${at}${id}" target="_blank" rel="noopener">${name}</a>`).join(', ')}</figcaption>`;
+}
+
+const FIGURES = { grove, speed, lesion, certs };
 export const figure = (name, model) => (Object.hasOwn(FIGURES, name) ? FIGURES[name](model) : '');
