@@ -135,7 +135,7 @@ body.solo .lab { display: none; }
 body.solo .page { width: 100%; max-width: 840px; margin: 0 auto; }
 
 .js #real { display: none; }
-html:not(.js) .lab, html:not(.js) .bar button:not([data-mail]), html:not(.js) .status, html:not(.mailable) [data-mail] { display: none; }
+html:not(.js) .lab, html:not(.js) .bar button, html:not(.js) .status { display: none; }
 html:not(.js) .bar { justify-content: flex-end; }
 html:not(.js) #site { display: none; }
 html:not(.js) body { display: block; }
@@ -215,8 +215,7 @@ html:not(.js) .page { max-width: 840px; margin: 0 auto; }
 .site dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 22px; align-items: baseline; }
 .site dt { font-weight: 600; }
 .site dd { color: var(--soft); }
-.site .mail { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline var(--stain); text-underline-offset: 3px; cursor: pointer; }
-.site .mail:hover, .site a:hover { color: var(--stain); }
+.site a:hover { color: var(--stain); }
 /* the four numbers */
 .site [data-part=numbers] dl { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; gap: 0 22px; }
 .site [data-part=numbers] dt { font: var(--head-weight) clamp(26px, 5cqi, 38px)/1.1 var(--head); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -292,25 +291,6 @@ html:not(.js) .page { max-width: 840px; margin: 0 auto; }
 .site[data-plan=rail].roomy > [data-part=skills] { grid-column: 2; grid-row: 2 / span 3; }
 .site[data-plan=rail].roomy > [data-part=education] { grid-column: 2; grid-row: 5; align-self: start; }
 
-/* ---------------------------------------------------------- the email box */
-dialog { margin: auto; width: min(380px, calc(100vw - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); }
-dialog::backdrop { background: rgb(0 0 0 / 0.6); }
-dialog h2 { font-size: 20px; line-height: 1.2; margin-bottom: 8px; }
-dialog label { display: block; font-size: 15px; }
-.letters { height: 92px; margin: 12px 0; border-radius: 6px; background: var(--wash); display: grid; place-items: center; overflow: hidden; }
-.letters img { display: block; width: 260px; height: 92px; }
-dialog .row { display: flex; gap: 8px; margin-bottom: 12px; }
-#letters { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--wash); font-size: 18px; letter-spacing: 0.2em; text-transform: uppercase; }
-dialog .button { min-height: 44px; }
-dialog .link { font-size: 14px; }
-dialog.turnstile .ask > :not(.check) { display: none; }
-dialog.turnstile .check { min-height: 65px; margin-top: 14px; }
-.told { display: none; }
-dialog.open .ask { display: none; }
-dialog.open .told { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.told .address { color: inherit; font-size: 17px; font-weight: 600; text-decoration-color: var(--stain); text-underline-offset: 3px; overflow-wrap: anywhere; }
-.mail-note { min-height: 1.5em; margin: 10px 0 6px; font-size: 14px; color: var(--soft); }
-dialog .close { margin-left: -14px; }
 
 /* ---------------------------------------------------------- small screens */
 @media (max-width: 960px) {
@@ -383,7 +363,6 @@ dialog .close { margin-left: -14px; }
   .site h1 { font-size: 34pt; }
   .site header { padding-bottom: 14px; }
   .site p, .site ul { max-width: none; }
-  dialog, .site .mail { display: none !important; }
   .site header { padding: 0 0 8px !important; }
   [data-plan=dossier] h1 { font-size: 26pt; }
   .site header p { margin-top: 4px; font-size: 11.5pt; }

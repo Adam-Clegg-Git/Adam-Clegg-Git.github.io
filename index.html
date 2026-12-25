@@ -24,7 +24,6 @@
   <link rel="modulepreload" href="src/main.js">
   <link rel="modulepreload" href="src/disc.js">
   <link rel="modulepreload" href="src/site.js">
-  <link rel="modulepreload" href="src/contact.js">
   <link rel="modulepreload" href="src/figures.js">
   <!-- load -->
 <link id="load-model" rel="preload" href="model/model.json?v=1798156739" as="fetch" crossorigin>
@@ -123,7 +122,7 @@
       </div>
       <button type="button" class="button quiet" id="toggle-lab" aria-pressed="false">Hide network</button>
       <button type="button" class="button" id="pdf">Download PDF</button>
-      <button type="button" class="button solid" data-mail>Get in touch</button>
+      <a class="button solid" href="https://linkedin.com/in/adam-douglas-clegg" target="_blank" rel="noopener">Get in touch</a>
     </div>
     <article id="site" class="site" data-face="grotesk" data-plan="dossier"></article>
     <!-- The real résumé as plain HTML, for search engines, printing and browsers
@@ -132,7 +131,7 @@
 <!-- resume -->
 <header><img class="portrait" src="assets/me/portrait.webp" width="336" height="336" alt="Adam Clegg"><h1>Adam Clegg</h1>
 <p>Performance-focused Software Engineer · Fast machine learning on ordinary hardware</p>
-<address><button type="button" class="mail" data-mail>Show email</button><a href="https://github.com/Adam-Clegg-Git" target="_blank" rel="noopener">github.com/Adam-Clegg-Git</a><a href="https://linkedin.com/in/adam-douglas-clegg" target="_blank" rel="noopener">linkedin.com/in/adam-douglas-clegg</a><span>Open to remote or relocation</span></address>
+<address><a href="https://github.com/Adam-Clegg-Git" target="_blank" rel="noopener">github.com/Adam-Clegg-Git</a><a href="https://linkedin.com/in/adam-douglas-clegg" target="_blank" rel="noopener">linkedin.com/in/adam-douglas-clegg</a><span>Open to remote or relocation</span></address>
 </header>
 <section data-part="profile"><h2>Profile</h2>
 <p>Performance optimization is the part of engineering I enjoy most: finding out why something is slow, then making it many times faster. I work mainly in C++ and Python, direct AI coding agents through much of the code, then check it with tests, profilers and data it has never seen.</p>
@@ -235,29 +234,6 @@
     </article>
   </main>
 
-  <dialog id="mail" aria-labelledby="mail-title">
-    <form>
-      <h2 id="mail-title">Get in touch</h2>
-      <div class="ask">
-        <div class="check"></div>
-        <label for="letters">Type the letters below to see my email address.</label>
-        <div class="letters"></div>
-        <div class="row">
-          <input id="letters" type="text" maxlength="5" required autocomplete="off" autocapitalize="characters" spellcheck="false">
-          <button type="submit" class="button solid">Show email</button>
-        </div>
-        <button type="button" class="link" id="another">Different letters</button>
-      </div>
-      <div class="told">
-        <a class="address" href="#"></a>
-        <button type="button" class="button" id="copy">Copy</button>
-      </div>
-      <p class="mail-note" role="status"></p>
-      <button type="button" class="button quiet close">Close</button>
-    </form>
-  </dialog>
-
-  <script type="module" src="src/contact.js"></script>
   <!-- If the network can't load, show the plain résumé instead. -->
   <script type="module" src="src/main.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>

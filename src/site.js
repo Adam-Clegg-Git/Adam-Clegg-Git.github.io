@@ -5,7 +5,6 @@
 // against a short list of tags and properties and built by hand; anything
 // else is dropped.
 
-import { mailLink } from './contact.js';
 import { figure } from './figures.js';
 
 const TAGS = new Set(['header', 'h1', 'h2', 'h3', 'h4', 'p', 'address', 'section', 'time', 'ul', 'li', 'dl', 'dt', 'dd', 'article', 'details', 'summary', 'b']);
@@ -95,12 +94,7 @@ export function createSite(root, model, identity, onLook, mayFold = () => true) 
   }
 
   function contact(name, i) {
-    if (name === 'email' && top().localName === 'address') {
-      const el = mailLink();
-      el.dataset.t = i;
-      top().append(el); spans[i] = el;
-      return;
-    }
+    if (name === 'email') return; // the network still writes it, but the site has no address to give
     const text = slot(name);
     if (!text) return;
     if (top().localName !== 'address') return write(text, i);
